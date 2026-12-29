@@ -1,0 +1,10 @@
+social-media/  -  1109 icons
+
+Files here are copies; the originals stay in the by-source folders.
+Filename format:  <source>--<icon>.svg
+  bootstrap-icons--*   Bootstrap Icons v1.13.2 (MIT)
+  feather--*           Feather v4.29.2 (MIT)
+  <set>--*             Streamline, that set (CC BY 4.0)
+  svgl-logos--*        svgl brand logos (see LICENSES/MIT-svgl.txt)
+
+Assignment reasons for every file are in ../../TOPICS.csv

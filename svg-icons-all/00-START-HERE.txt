@@ -1,0 +1,110 @@
+SVG ICON & LOGO LIBRARY  -  START HERE
+=====================================
+
+72,155 files   |   72,109 SVG icons and logos   |   34 category folders
+
+Everything from the original SVG.zip is in here. No file was deleted, renamed,
+re-saved, re-coloured or edited. The only thing that changed is where the topic
+folders sit: they are now at the top level, numbered 01 to 34, with plain
+English names, so the folder list itself is the menu.
+
+
+HOW TO FIND AN ICON
+-------------------
+Think about what you are building, open the matching folder, pick a file:
+
+   01-AI.............................    400 icons
+   02-Brands-And-Logos...............  1,878 icons
+   03-Business-And-Work..............  1,268 icons
+   04-Communication..................  2,199 icons
+   05-Culture-And-Religion...........    380 icons
+   06-Data-And-Analytics.............    557 icons
+   07-Date-And-Time..................    476 icons
+   08-Design.........................  1,515 icons
+   09-Education......................    551 icons
+   10-Emoji-And-Reactions............  1,197 icons
+   11-Files-And-Documents............  1,462 icons
+   12-Finance-And-Money..............  1,829 icons
+   13-Food-And-Drink.................    761 icons
+   14-Gaming.........................    488 icons
+   15-Health-And-Medical.............    813 icons
+   16-Legal..........................     51 icons
+   17-Media-And-Entertainment........  1,934 icons
+   18-Music-And-Audio................    971 icons
+   19-Nature-And-Animals.............    917 icons
+   20-People-And-Users...............  2,079 icons
+   21-Photography....................    958 icons
+   22-Programming-And-Dev............  2,307 icons
+   23-Real-Estate....................    334 icons
+   24-Science........................    234 icons
+   25-Security.......................    573 icons
+   26-Shipping-And-Delivery..........    549 icons
+   27-Shopping-And-Ecommerce.........  1,908 icons
+   28-Social-Media...................  1,109 icons
+   29-Sports-And-Fitness.............    211 icons
+   30-Technology-And-Devices.........  3,868 icons
+   31-Transportation.................    532 icons
+   32-Travel-And-Maps................  1,840 icons
+   33-UI-And-Interface...............  9,363 icons
+   34-Weather........................    613 icons
+
+Every .svg is a normal standalone file. Open it, copy it into your project,
+done. No build step, no sprite sheet, no CSS class to memorise.
+
+The filename tells you where the icon came from:
+
+   bootstrap-icons--backpack.svg      Bootstrap Icons   (MIT)
+   feather--activity.svg              Feather           (MIT)
+   streamline--3d-cube.svg            Streamline set    (CC BY 4.0)
+   svgl-logos--592-rsbuild.svg        svgl  logos       (MIT)
+
+The pattern is  <source>--<icon>.svg , so the origin of any file is readable
+from its name alone.
+
+
+WHY THE SAME ICON CAN APPEAR TWICE
+----------------------------------
+Category folders hold COPIES. The untouched originals live in the four source
+folders that sit next to the categories:
+
+     bootstrap-icons/    2,079 files     MIT
+     feather/              288 files     MIT
+     streamline/        22,491 files     CC BY 4.0
+     svgl-logos/         1,130 files     MIT (code), check LICENSES
+
+That is why the pack lists 25,984 unique icons but holds 72,109 SVG files:
+46,125 of them are the same icons re-sorted by subject. One icon lands in every
+category it belongs to. Both copies are byte-identical, so use whichever route
+you like - browse by subject, or browse by source family.
+
+
+THE OTHER FILES
+---------------
+   README.md         original pack notes: source families, versions, counts
+   CATALOG.csv       every unique icon, with size and viewBox
+   TOPICS.csv        why each icon sits in the category it sits in
+   _INDEX.txt        the same 34 categories, ordered by icon count
+   PATH-MAP.csv      old path -> new path for every file that moved
+   LICENSES/         the licence texts themselves
+
+Each category folder also carries the _ABOUT.txt that shipped with it.
+
+
+ONE SMALL NOTE ABOUT THE TEXT FILES
+-----------------------------------
+The _ABOUT.txt in each category still says assignment reasons are in
+"../../TOPICS.csv". That was written for the old layout. TOPICS.csv is now one
+level up from a category folder, so it is ../TOPICS.csv. The text files were
+left untouched on purpose - nothing in them affects the icons.
+
+
+LICENCES - READ THIS BEFORE YOU PUBLISH
+---------------------------------------
+Bootstrap Icons, Feather and svgl are MIT: keep the copyright notice. The 21
+Streamline sets are CC BY 4.0, which asks for attribution when you redistribute
+or publish them. Keep LICENSES/ and the original README.md in the repo and the
+attribution stays correct for every file.
+
+svgl-logos/KNOWN-DEFECTS.md lists 8 files that are broken in the upstream svgl
+library itself. They were kept byte-identical instead of being "fixed" by
+guessing at missing artwork.

@@ -1,0 +1,43 @@
+Topics, by size
+===============
+
+Open the folder for your project domain. Files are copies -
+the originals stay in the by-source folders alongside this one.
+An icon appears in every topic it belongs to.
+
+  ui-interface             9363
+  technology-devices       3868
+  programming-dev          2307
+  communication            2199
+  people-users             2079
+  media-entertainment      1934
+  shopping-ecommerce       1908
+  brands-logos             1878
+  travel-maps              1840
+  finance-money            1829
+  design                   1515
+  files-documents          1462
+  business-work            1268
+  emoji-reactions          1197
+  social-media             1109
+  music-audio               971
+  photography               958
+  nature-animals            917
+  health-medical            813
+  food-drink                761
+  weather                   613
+  security                  573
+  data-analytics            557
+  education                 551
+  shipping-delivery         549
+  transportation            532
+  gaming                    488
+  date-time                 476
+  ai                        400
+  culture-religion          380
+  real-estate               334
+  science                   234
+  sports-fitness            211
+  legal                      51
+
+  34 folders, 46125 files total (25984 unique icons, multi-topic).
