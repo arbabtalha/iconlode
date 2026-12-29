@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
-    <img src="assets/banner-dark.png" alt="Iconlode" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img src="assets/banner-dark.svg" alt="Iconlode" width="100%">
   </picture>
 </div>
 
@@ -23,10 +23,18 @@ Standalone files. No build step, no package, no attribution headaches.
 <br>
 
 <div align="center">
-  <img src="assets/showcase.png" alt="A sample of the icon sets" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/showcase.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/showcase-light.png">
+    <img src="assets/showcase.png" alt="A sample of the icon sets" width="100%">
+  </picture>
 </div>
 
 <br>
+
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="100%">
+</div>
 
 ## Categories
 
@@ -52,6 +60,10 @@ Standalone files. No build step, no package, no attribution headaches.
 
 <br>
 
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="100%">
+</div>
+
 ## Usage
 
 ```html
@@ -67,6 +79,10 @@ git clone --depth 1 https://github.com/OWNER/iconlode.git
 ```
 
 <br>
+
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="100%">
+</div>
 
 ## Structure
 
@@ -84,6 +100,10 @@ svg-icons-all/
 Every filename carries its origin: `feather--activity.svg`, `bootstrap-icons--backpack.svg`, `svgl-logos--592-rsbuild.svg`.
 
 <br>
+
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="100%">
+</div>
 
 ## License
 
