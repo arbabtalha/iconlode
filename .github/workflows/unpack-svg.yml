@@ -1,0 +1,148 @@
+name: Unpack the SVG library
+
+# Triggers: pushing the three parts, or the Run workflow button in the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.zip"
+      - "svg-icons-*.zip"
+  workflow_dispatch:
+
+# The last step commits 72k files back into the repo, so the bot needs write access.
+permissions:
+  contents: write
+
+concurrency:
+  group: unpack-svg
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ------------------------------------------------------------------
+      # 1. Find the parts. Any three .zip files work, they do not have to
+      #    keep the original names. Anything other than exactly 3 stops
+      #    the job here, so a half upload can never build a half library.
+      # ------------------------------------------------------------------
+      - name: Find the three parts
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          zips=(*.zip)
+          echo "Zip files in the repo root:"
+          for z in "${zips[@]}"; do printf '  %-45s %12s bytes\n' "$z" "$(stat -c%s "$z")"; done
+
+          if [ "${#zips[@]}" -ne 3 ]; then
+            echo "::error::Expected exactly 3 part files in the repo root, found ${#zips[@]}. Upload all three in the same commit."
+            exit 1
+          fi
+          echo "OK, 3 parts found."
+
+      # ------------------------------------------------------------------
+      # 2. Hash check. A damaged part stops the run before anything is
+      #    written. If the parts were renamed and SHA256SUMS.txt no longer
+      #    matches their names, the check is skipped with a warning
+      #    instead of failing, so renaming cannot break the run.
+      # ------------------------------------------------------------------
+      - name: Verify SHA-256 of the parts
+        run: |
+          set -euo pipefail
+          if [ ! -f SHA256SUMS.txt ]; then
+            echo "No SHA256SUMS.txt in the repo, skipping the hash check."
+            exit 0
+          fi
+
+          out=$(sha256sum -c SHA256SUMS.txt --ignore-missing 2>&1) || { echo "$out"; echo "::error::A part does not match its hash. Re-upload that file."; exit 1; }
+          echo "$out"
+
+          ok=$(printf '%s\n' "$out" | grep -c ': OK$' || true)
+          if [ "$ok" -eq 0 ]; then
+            echo "::warning::SHA256SUMS.txt lists none of the files present, probably renamed. Skipping the hash check."
+          else
+            echo "$ok part(s) verified."
+          fi
+
+      # ------------------------------------------------------------------
+      # 3. Unpack. The parts were cut on file boundaries, so each one is a
+      #    normal zip and unpacking all three into the same folder rebuilds
+      #    the complete svg-icons-all/ tree.
+      # ------------------------------------------------------------------
+      - name: Unpack the parts
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for z in *.zip; do
+            echo "::group::unpacking $z"
+            unzip -o -q "$z" -d .
+            echo "::endgroup::"
+          done
+
+      # ------------------------------------------------------------------
+      # 4. Prove the result is complete before committing it.
+      #    72,109 SVG icons in 34 numbered folders.
+      # ------------------------------------------------------------------
+      - name: Check the result
+        run: |
+          set -euo pipefail
+          svg=$(find svg-icons-all -type f -iname '*.svg' | wc -l)
+          files=$(find svg-icons-all -type f | wc -l)
+          cats=$(find svg-icons-all -maxdepth 1 -type d -name '[0-9][0-9]-*' | wc -l)
+
+          echo "SVG icons      : $svg"
+          echo "All files      : $files"
+          echo "Numbered folders: $cats"
+          echo "Size on disk   : $(du -sh svg-icons-all | cut -f1)"
+          echo
+          echo "Top level of svg-icons-all/:"
+          ls svg-icons-all
+
+          test "$svg"  -eq 72109 || { echo "::error::Wrong SVG count, a part is missing or damaged."; exit 1; }
+          test "$cats" -eq 34    || { echo "::error::Wrong folder count, a part is missing."; exit 1; }
+          echo "OK"
+
+      # ------------------------------------------------------------------
+      # 5. Delete the zips, commit the library. Once the parts are gone
+      #    this workflow cannot trigger itself again.
+      # ------------------------------------------------------------------
+      - name: Commit the library and remove the parts
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          zips=(*.zip)
+          count=${#zips[@]}
+          rm -f "${zips[@]}"
+          if [ "$count" -gt 0 ]; then
+            git rm -q --cached --ignore-unmatch -- "${zips[@]}"
+          fi
+          git add -A svg-icons-all
+
+          if git diff --cached --quiet; then
+            echo "Nothing to commit, the library is already in place."
+          else
+            git commit -m "Add 72,109 SVG icons and logos in 34 numbered category folders"
+            git push origin "HEAD:${GITHUB_REF_NAME:-main}"
+            echo "Pushed."
+          fi
+
+      - name: Summary
+        run: |
+          {
+            echo "### Library is live"
+            echo ""
+            echo "72,109 SVG icons and logos in 34 numbered category folders."
+            echo ""
+            echo "Browse them under \`svg-icons-all/\`."
+          } >> "$GITHUB_STEP_SUMMARY"
