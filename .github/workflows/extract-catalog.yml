@@ -1,0 +1,46 @@
+
+name: Extract Iconlode Catalog
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - iconlode-dimensions-full-catalog.zip
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iconlode-extraction
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Validate archive
+        run: unzip -t iconlode-dimensions-full-catalog.zip
+
+      - name: Extract catalog
+        run: |
+          unzip -o iconlode-dimensions-full-catalog.zip -d .
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: extract full icon catalog"
+            git push origin main
+          else
+            echo "No changes detected."
+          fi
