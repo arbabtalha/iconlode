@@ -1,10 +1,14 @@
-
 name: Deploy Iconlode to GitHub Pages
 
+# Pipeline: push catalog ZIP to main -> runner extracts it -> website files are
+# staged -> Pages artifact is uploaded -> site goes live.
 on:
   push:
     branches:
       - main
+    paths:
+      - iconlode-dimensions-full-catalog.zip
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
@@ -17,7 +21,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
+    name: Extract, stage, and deploy website
     runs-on: ubuntu-latest
 
     environment:
@@ -28,13 +33,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure Pages
+      - name: Extract catalog archive
+        run: |
+          catalog="$RUNNER_TEMP/catalog"
+          mkdir -p "$catalog"
+          unzip -q -o iconlode-dimensions-full-catalog.zip -d "$catalog"
+          test -f "$catalog/public/index.html"
+
+      - name: Prepare website files
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site"
+          cp -a "$RUNNER_TEMP/catalog/public/." "$site/"
+          test -f "$site/index.html"
+          test -f "$site/.nojekyll"
+          echo "Staged $(find "$site" -type f | wc -l) website files."
+
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: ${{ runner.temp }}/site
 
       - name: Deploy to GitHub Pages
         id: deployment
