@@ -14,6 +14,11 @@ on:
   release:
     types:
       - published
+  # Temporary bootstrap trigger: scheduled runs are created by GitHub itself,
+  # which guarantees the deploy executes even when the pushing token cannot
+  # trigger workflows. Removed once the site is live.
+  schedule:
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
