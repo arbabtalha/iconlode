@@ -2,6 +2,8 @@ name: Deploy Iconlode to GitHub Pages
 
 # Pipeline: push catalog ZIP to main -> runner extracts it -> website files are
 # staged -> Pages artifact is uploaded -> site goes live.
+# Note: the extracted site is also committed under docs/ so GitHub Pages can
+# publish branch content directly as a fallback.
 on:
   push:
     branches:
@@ -14,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: iconlode-pages-deploy
   cancel-in-progress: true
 
 jobs:
@@ -28,7 +30,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Extract catalog archive
         run: |
@@ -47,13 +49,13 @@ jobs:
           echo "Staged $(find "$site" -type f | wc -l) website files."
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

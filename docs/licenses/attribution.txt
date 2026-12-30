@@ -1,0 +1,17 @@
+Iconlode Dimensions — source and license notices
+
+Bootstrap Icons: MIT. See bootstrap-mit.txt.
+Feather: MIT. See feather-mit.txt.
+Streamline open-source sets: CC BY 4.0. Attribution:
+Icons by Streamline (https://www.streamlinehq.com/) — CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+See streamline-cc-by-4.0.txt. Streamline's logo set also contains third-party
+brand marks; the trademarks remain with their respective owners.
+
+svgl: the repository's code license is MIT (see svgl-mit.txt), but the logo
+artwork consists of third-party brand marks and trademarks. Use those marks
+only as permitted by their owners and brand guidelines; no endorsement is
+implied. See known-defects.md and source-collection.md for upstream notices.
+
+The catalog preserves original SVG source for inspection and download. Records
+with active content or structural defects are marked Review required in the UI.
