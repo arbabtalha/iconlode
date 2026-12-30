@@ -6,9 +6,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - iconlode-dimensions-full-catalog.zip
-      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
