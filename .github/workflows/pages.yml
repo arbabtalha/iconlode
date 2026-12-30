@@ -17,6 +17,11 @@ jobs:
     steps:
       - name: Check out the project
         uses: actions/checkout@v4
+      - name: Extract catalog archive if needed
+        run: |
+          if [ ! -f public/index.html ] && [ -f iconlode-dimensions-full-catalog.zip ]; then
+            unzip -o iconlode-dimensions-full-catalog.zip -x '.github/*' -d .
+          fi
       - name: Run dependency-free checks
         run: python3 tests/static_checks.py
 
@@ -35,6 +40,11 @@ jobs:
     steps:
       - name: Check out the project
         uses: actions/checkout@v4
+      - name: Extract catalog archive if needed
+        run: |
+          if [ ! -f public/index.html ] && [ -f iconlode-dimensions-full-catalog.zip ]; then
+            unzip -o iconlode-dimensions-full-catalog.zip -x '.github/*' -d .
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload the static app
