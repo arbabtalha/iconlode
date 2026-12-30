@@ -8,6 +8,12 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+  release:
+    types:
+      - published
   workflow_dispatch:
 
 permissions:
@@ -23,10 +29,6 @@ jobs:
   deploy:
     name: Extract, stage, and deploy website
     runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
