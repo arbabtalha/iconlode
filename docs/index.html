@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101410">
+  <meta name="description" content="Explore iconlode's dimensional SVG collection. Inspect, copy, and download real icons.">
+  <title>Iconlode Dimensions, SVG icons in another dimension</title>
+  <link rel="icon" href="icons/feather/layers.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to icon collection</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Iconlode Dimensions home">
+        <img src="icons/feather/layers.svg" width="24" height="24" alt="">
+        <span>iconlode<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#catalog">Browse icons</a>
+        <a href="https://github.com/arbabtalha/iconlode" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> opens in a new tab</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero is-running" id="hero" aria-labelledby="hero-title" data-loop>
+        <div class="hero-copy">
+          <h1 id="hero-title">Icons with<br><span class="hero-second-line">more dimension.</span></h1>
+          <p class="hero-description">Explore 25,984 icons and logos, then copy or download the file.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalog">Browse the collection</a>
+          </div>
+        </div>
+        <div class="hero-scene" aria-label="Interactive 3D icon deck">
+          <div class="deck" id="hero-deck">
+            <button class="floating-icon floating-icon-back" type="button" data-featured="sun" aria-label="View Sun icon">
+              <span class="icon-tile"><img src="icons/feather/sun.svg" width="64" height="64" alt=""></span>
+              <span class="floating-label">Sun</span>
+            </button>
+            <button class="floating-icon floating-icon-main" type="button" data-featured="layers" aria-label="View Layers icon">
+              <span class="icon-tile"><img src="icons/feather/layers.svg" width="80" height="80" alt=""></span>
+              <span class="floating-label">Layers</span>
+            </button>
+            <button class="floating-icon floating-icon-front" type="button" data-featured="code" aria-label="View Code icon">
+              <span class="icon-tile"><img src="icons/feather/code.svg" width="64" height="64" alt=""></span>
+              <span class="floating-label">Code</span>
+            </button>
+          </div>
+          <p class="scene-caption">Select an icon to inspect it.</p>
+        </div>
+        <div class="background-icons" aria-hidden="true">
+          <img src="icons/feather/star.svg" width="180" height="180" alt="" class="bg-icon bg-one">
+          <img src="icons/feather/heart.svg" width="150" height="150" alt="" class="bg-icon bg-two">
+          <img src="icons/feather/zap.svg" width="130" height="130" alt="" class="bg-icon bg-three">
+          <img src="icons/feather/globe.svg" width="170" height="170" alt="" class="bg-icon bg-four">
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <h2 id="catalog-title">Find the right icon.</h2>
+          <p>Search all 25,984 icons and logos or filter by category.</p>
+        </div>
+
+        <div class="catalog-controls" aria-label="Icon collection controls">
+          <div class="field search-field">
+            <label for="search">Search icons</label>
+            <div class="search-wrap">
+              <input id="search" type="search" placeholder="Try layers" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <div class="select-wrap">
+              <select id="category"><option value="all">All categories</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <div class="select-wrap">
+              <select id="sort">
+                <option value="name-asc">Name, A to Z</option>
+                <option value="name-desc">Name, Z to A</option>
+                <option value="category">Category, A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="results-bar">
+          <p id="result-count" aria-live="polite">Loading the collection…</p>
+          <p>Select an icon to inspect it.</p>
+        </div>
+        <div id="catalog-grid" class="icon-grid" aria-busy="true"></div>
+        <button class="button button-quiet load-more" id="load-more" type="button" aria-controls="catalog-grid" hidden>Load more</button>
+        <div id="catalog-error" class="state-panel" hidden>
+          <h3>The collection could not load.</h3>
+          <p id="catalog-error-message">Check your connection and try again.</p>
+          <button class="button button-primary" id="retry-load" type="button">Try again</button>
+        </div>
+        <div id="empty-state" class="state-panel" hidden>
+          <h3>No icons in this dimension.</h3>
+          <p>Try a different search or clear your filters.</p>
+          <button class="button button-quiet" id="reset-filters" type="button">Clear filters</button>
+        </div>
+      </section>
+
+      <section class="handoff" aria-labelledby="handoff-title">
+        <div class="handoff-copy">
+          <h2 id="handoff-title">From preview to paste.</h2>
+          <p>Every icon opens with its real SVG source, license, and download file.</p>
+          <button class="button button-quiet" id="sample-icon" type="button">Inspect a sample</button>
+        </div>
+        <div class="code-sample" aria-label="Example SVG source">
+          <div class="code-sample-bar"><span>layers.svg</span><span>Feather, MIT</span></div>
+          <pre><code>&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;
+  &lt;path d="M12 2 2 7l10 5 10-5-10-5Z"/&gt;
+  &lt;path d="m2 17 10 5 10-5M2 12l10 5 10-5"/&gt;
+&lt;/svg&gt;</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top"><span>iconlode<span class="brand-dot">.</span></span></a>
+      <p>A static collection preview for people who make things.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="licenses/attribution.txt">Licenses &amp; attribution</a>
+        <a href="licenses/feather-mit.txt">Feather license</a>
+        <a href="https://github.com/arbabtalha/iconlode" target="_blank" rel="noopener noreferrer">Source repository<span class="sr-only"> opens in a new tab</span></a>
+      </nav>
+      <p class="catalog-note">25,984 unique icons and logos · 34 categories. No account or analytics.</p>
+    </footer>
+  </div>
+
+  <dialog id="icon-dialog" class="icon-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-topline"><span>Icon inspector</span><button class="dialog-close" id="dialog-close" type="button">Close</button></div>
+    <div class="dialog-preview"><img id="dialog-image" src="icons/feather/layers.svg" width="96" height="96" alt=""></div>
+    <p class="preview-warning" id="preview-warning" hidden></p>
+    <div class="dialog-heading"><div><h2 id="dialog-title"></h2><p class="dialog-category" id="dialog-category"></p></div><span class="format-badge">SVG</span></div>
+    <p class="dialog-description" id="dialog-description"></p>
+    <div class="dialog-meta"><span id="dialog-license"></span><span id="dialog-source-label"></span><a id="dialog-brand" target="_blank" rel="noopener noreferrer" hidden>Brand page<span class="sr-only"> opens in a new tab</span></a></div>
+    <div class="code-block"><div class="code-toolbar"><span id="code-format-label">SVG markup</span><button id="copy-code" type="button">Copy SVG</button></div><pre><code id="code-content"></code></pre></div>
+    <div class="dialog-actions">
+      <a class="button button-primary" id="download-icon" href="#" download>Download SVG</a>
+      <div class="format-tabs" role="group" aria-label="Copy format"><button type="button" data-format="svg" aria-pressed="true">SVG</button><button type="button" data-format="html" aria-pressed="false">HTML</button><button type="button" data-format="react" aria-pressed="false">React</button></div>
+    </div>
+    <p class="dialog-status" id="dialog-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-message"></span><button id="toast-dismiss" type="button">Dismiss</button></div>
+  <noscript><p class="noscript-note">JavaScript is required to search and inspect the collection. The SVG files and license are available directly in this folder.</p></noscript>
+</body>
+</html>
